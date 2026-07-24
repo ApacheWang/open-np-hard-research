@@ -54,6 +54,15 @@ A successful replay exits zero and reproduces the same file SHA-256 on the
 same recorded environment. A disagreement or invalid model remains in the
 JSON and causes a nonzero exit.
 
+## Independent Reproduction
+
+The executable reproduction workflow for issue #1 is in
+[`reproduction/`](reproduction/README.md). It verifies the bound Git objects,
+records the local environment, replays the authoritative argument vector,
+checks all reported SAT models with a standard-library-only evaluator, and
+recomputes a deterministic shard with an implementation that does not import
+the project solver.
+
 ## Interpretation
 
 Zero mismatches mean only that the two implementations agreed on the recorded

@@ -1,0 +1,29 @@
+{
+  "repository": "ApacheWang/open-np-hard-research",
+  "issue": 1,
+  "code_commit": "aeaac15a822ce96a42b3c401100d1caf0cb3f885",
+  "evidence_commit": "fccd852ec984fc853fa87e92c49aba85e6947a8b",
+  "published_results": {
+    "path": "experiments/dpll-agreement-v1/results.json",
+    "git_blob_sha1": "975eb0e54b8d06de1d7b4521c9d1e927f5aeee6f",
+    "sha256": "6303992c6576db55bc4d69f38d5de187b0b32948c9ded1a9f947f06c8737c8c2",
+    "byte_length": 2218584,
+    "line_feed_count": 119243
+  },
+  "experiment": {
+    "formula_count": 3050,
+    "sat_count": 2928,
+    "unsat_count": 122,
+    "mismatch_count": 0,
+    "input_sha256": "1b8aca8519ae85b3c35be83ea78b86c4715a2f1aaf28cf1d0e336da6de9df147",
+    "outcome_sha256": "9b8b9d5580b8d1a2a79f2c50198aabab4cb14bf0ba53a3538a7c7a90eb4d8284"
+  },
+  "default_shard": {
+    "selection_rule": "int(case_id, 16) % 16",
+    "shard_index": 3,
+    "case_count": 191,
+    "sat_count": 185,
+    "unsat_count": 6,
+    "input_sha256": "a037ae7eb4a29b7d09bdb4a09bde2c11556f9d36e2848391f1f5e5c950c765e5"
+  }
+}
