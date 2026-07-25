@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "experiment_id": "mu-low-deficiency-v1",
+  "max_variable": 3,
+  "generated_count": 2000,
+  "seed": 20260725,
+  "formula_count": 80733,
+  "minimally_unsat_count": 538,
+  "accepted_count": 538,
+  "per_deficiency": {
+    "1": {
+      "formula_count": 14911,
+      "mu_count": 269,
+      "accepted_count": 269
+    },
+    "2": {
+      "formula_count": 65822,
+      "mu_count": 269,
+      "accepted_count": 269
+    }
+  },
+  "mismatch_count": 0,
+  "input_sha256": "d0b96486b8267cd369a1fd481897fc0db7b219304b65aff9616c904739f57e2b",
+  "outcome_sha256": "dec1812dc8fa0a197286974be739f17d6455bd212a6529d055b21ea21d8942f3",
+  "generated_positive_domain": {
+    "case_count": 2000,
+    "accepted_count": 2000,
+    "maximum_variable_count": 24,
+    "maximum_clause_count": 26,
+    "sha256": "9e75d885d24366803684440c4643cb1e88b0a3531ee2bf47f9e7d8c406f39b83",
+    "mismatch_count": 0
+  },
+  "recorded_results_sha256": "112e06a51a4b049b6e46cafa3c5d0f44bd8838db813be2642de86978337f9bfa",
+  "claim_issue": 7
+}
