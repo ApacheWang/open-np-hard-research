@@ -1,5 +1,4 @@
 """Independent canonical and inverse-sDP corpus generation."""
-
 from __future__ import annotations
 
 import hashlib
@@ -9,8 +8,9 @@ from pathlib import Path
 
 from verify_common import Clause, Formula, canonical_clause, deficiency
 
+
 def canonical_clauses(max_variable: int) -> tuple[Clause, ...]:
-    clauses: list[Clause] = []
+    clauses: list[Clause] = [frozenset()]
     for width in range(1, min(3, max_variable) + 1):
         for selected in itertools.combinations(range(1, max_variable + 1), width):
             for signs in itertools.product((-1, 1), repeat=width):
@@ -74,5 +74,3 @@ def sha256_file(path: Path) -> str:
         for block in iter(lambda: handle.read(1 << 20), b""):
             digest.update(block)
     return digest.hexdigest()
-
-
