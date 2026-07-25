@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "experiment_id": "mu-low-deficiency-v1",
+  "claim_issue": 7,
+  "claim_status": "literature-backed-integration",
+  "generated_at_utc": "2026-07-25T03:31:58.573831+00:00",
+  "command_argv": [
+    "experiments/mu-low-deficiency-v1/verify.py",
+    "--max-variable",
+    "3",
+    "--generated-count",
+    "2000",
+    "--seed",
+    "20260725",
+    "--output",
+    "experiments/mu-low-deficiency-v1/results.json"
+  ],
+  "environment": {
+    "python": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+    "python_executable": "/opt/pyvenv/bin/python3",
+    "python_executable_sha256": "4703a3d15898c0b5d81c3f939e93bdd8ca6116342093fb160ab1e01860dd7d8b",
+    "platform": "Linux-6.12.13-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "",
+    "runtime_dependencies": [],
+    "environment": {
+      "PYTHONHASHSEED": null,
+      "PYTHONUTF8": null,
+      "LC_ALL": null,
+      "LANG": null,
+      "TZ": null
+    }
+  },
+  "exhaustive_domain": {
+    "variable_labels": [
+      1,
+      3
+    ],
+    "maximum_clause_width": 3,
+    "maximum_clause_count": 5,
+    "actual_deficiencies": [
+      1,
+      2
+    ],
+    "nonempty_input_clauses": false,
+    "empty_clause_included": true,
+    "distinct_variables_per_clause": true,
+    "tautologies": false,
+    "duplicate_clauses": false
+  },
+  "formula_count": 98161,
+  "minimally_unsat_count": 539,
+  "accepted_count": 539,
+  "per_deficiency": {
+    "1": {
+      "formula_count": 17428,
+      "mu_count": 270,
+      "accepted_count": 270
+    },
+    "2": {
+      "formula_count": 80733,
+      "mu_count": 269,
+      "accepted_count": 269
+    }
+  },
+  "mismatch_count": 0,
+  "mismatches": [],
+  "input_sha256": "6302b6b5671e289aeb7b03274b92dda5c88bd67ff385f0374b7ad5e6de65392f",
+  "outcome_sha256": "b62a0ab199ae7fb32a0d2e13985b50270ec63b44c090c4b19f4285591c9eabe8",
+  "generated_positive_domain": {
+    "seed": 20260725,
+    "construction": "independent inverse strict singular-DP extensions",
+    "case_count": 2000,
+    "accepted_count": 2000,
+    "maximum_variable_count": 24,
+    "maximum_clause_count": 26,
+    "sha256": "9e75d885d24366803684440c4643cb1e88b0a3531ee2bf47f9e7d8c406f39b83",
+    "mismatch_count": 0,
+    "mismatches": []
+  },
+  "scope": "The experiment checks a finite domain and generated positive corpus. The arbitrary-size classification is a literature theorem; this run does not prove P versus NP or unrestricted polynomial-time SAT."
+}
