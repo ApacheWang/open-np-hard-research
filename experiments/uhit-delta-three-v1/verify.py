@@ -2,10 +2,10 @@
 """Independent verification for UHIT clause-sets of deficiency three.
 
 No project modules are imported.  The verifier enumerates the complete labelled
-exact-cover domains for three and four actual variables, quotients nonsingular
-kernels by signed variable permutations, exercises arbitrary-size inverse
-singular extensions from the tight seven-variable K2 kernel, and checks invalid
-and tampered negative cases.
+exact-cover domains for three and four actual variables, compiles and replays an
+independent C++20 census of every nonsingular kernel with three through seven
+variables, exercises arbitrary-size inverse singular extensions from the tight
+seven-variable K2 kernel, and checks invalid and tampered negative cases.
 """
 from __future__ import annotations
 
@@ -32,6 +32,7 @@ from verify_common import (
     verify_independent_certificate,
 )
 from verify_enumeration import audit_labelled_domain
+from verify_kernel_census import run_census
 
 
 def sha256_file(path: Path) -> str:
@@ -40,6 +41,69 @@ def sha256_file(path: Path) -> str:
         for block in iter(lambda: handle.read(1 << 20), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+CENSUS_SOURCE = Path("experiments/uhit-delta-three-v1/kernel_census.cpp")
+CENSUS_ARTIFACT = Path("experiments/uhit-delta-three-v1/kernel-census-results.json")
+
+
+def kernel_census(domains: list[dict[str, object]]) -> dict[str, object]:
+    labelled_domains = {int(domain["variable_count"]): domain for domain in domains}
+    replay = run_census(CENSUS_SOURCE, labelled_domains=labelled_domains)
+    recorded = json.loads(CENSUS_ARTIFACT.read_text(encoding="utf-8"))
+    replay_verification = replay["verification"]
+    recorded_verification = recorded.get("verification", {})
+
+    stable_verification_keys = (
+        "domains",
+        "total_labelled_solution_count",
+        "profiles_sha256",
+        "representatives_sha256",
+        "cross_checks",
+        "mismatch_count",
+        "mismatches",
+        "semantic_sha256",
+    )
+    checks = {
+        "source_sha256": replay.get("source_sha256") == recorded.get("source_sha256"),
+        "census": replay.get("census") == recorded.get("census"),
+        "verification": all(
+            replay_verification.get(key) == recorded_verification.get(key)
+            for key in stable_verification_keys
+        ),
+    }
+    artifact_matches_replay = all(checks.values())
+    domains_summary = list(replay_verification["domains"])
+    return {
+        "artifact": CENSUS_ARTIFACT.as_posix(),
+        "artifact_sha256": sha256_file(CENSUS_ARTIFACT),
+        "source": CENSUS_SOURCE.as_posix(),
+        "source_sha256": replay["source_sha256"],
+        "compiler_version": replay["compiler"]["version"],
+        "domains": domains_summary,
+        "total_signed_orbit_count": sum(
+            int(domain["signed_orbit_count"]) for domain in domains_summary
+        ),
+        "total_labelled_solution_count": int(
+            replay_verification["total_labelled_solution_count"]
+        ),
+        "profiles_sha256": replay_verification["profiles_sha256"],
+        "representatives_sha256": replay_verification["representatives_sha256"],
+        "cross_checks": replay_verification["cross_checks"],
+        "semantic_sha256": replay_verification["semantic_sha256"],
+        "artifact_matches_replay": artifact_matches_replay,
+        "artifact_replay_checks": checks,
+        "mismatch_count": int(replay_verification["mismatch_count"])
+        + int(not artifact_matches_replay),
+        "mismatches": [
+            *replay_verification["mismatches"],
+            *(
+                []
+                if artifact_matches_replay
+                else [{"kind": "recorded-kernel-census-artifact", "checks": checks}]
+            ),
+        ],
+    }
 
 
 def generated_corpus(seed: int, count: int, max_extensions: int) -> dict[str, object]:
@@ -178,14 +242,32 @@ def negative_cases() -> dict[str, object]:
 
 def run(max_variable: int, generated_count: int, seed: int, max_extensions: int) -> dict[str, object]:
     domains = [audit_labelled_domain(n) for n in range(3, max_variable + 1)]
+    census = kernel_census(domains)
     generated = generated_corpus(seed, generated_count, max_extensions)
     negatives = negative_cases()
     mismatch_count = sum(int(domain["mismatch_count"]) for domain in domains)
+    mismatch_count += int(census["mismatch_count"])
     mismatch_count += int(generated["mismatch_count"])
     mismatch_count += int(negatives["failure_count"])
 
+    census_semantic = {
+        key: census[key]
+        for key in (
+            "source_sha256",
+            "domains",
+            "total_signed_orbit_count",
+            "total_labelled_solution_count",
+            "profiles_sha256",
+            "representatives_sha256",
+            "cross_checks",
+            "semantic_sha256",
+            "artifact_matches_replay",
+            "mismatch_count",
+        )
+    }
     semantic_payload = {
         "domains": domains,
+        "nonsingular_kernel_census": census_semantic,
         "generated_positive_domain": generated,
         "negative_cases": negatives,
     }
@@ -204,7 +286,7 @@ def run(max_variable: int, generated_count: int, seed: int, max_extensions: int)
             "platform": platform.platform(),
             "machine": platform.machine(),
             "processor": platform.processor(),
-            "runtime_dependencies": [],
+            "runtime_dependencies": ["C++20 compiler for the complete kernel census"],
             "environment": {
                 name: os.environ.get(name)
                 for name in ("PYTHONHASHSEED", "PYTHONUTF8", "LC_ALL", "LANG", "TZ")
@@ -216,6 +298,7 @@ def run(max_variable: int, generated_count: int, seed: int, max_extensions: int)
             "status": "attributed-literature-theorem",
         },
         "labelled_exact_cover_domains": domains,
+        "nonsingular_kernel_census": census,
         "generated_positive_domain": generated,
         "negative_cases": negatives,
         "mismatch_count": mismatch_count,
@@ -255,6 +338,12 @@ def main(argv: list[str] | None = None) -> int:
                 "orbits": domain["signed_orbit_count"],
             }
             for domain in report["labelled_exact_cover_domains"]
+        ],
+        "kernel_census_orbits": report["nonsingular_kernel_census"][
+            "total_signed_orbit_count"
+        ],
+        "kernel_census_labelled": report["nonsingular_kernel_census"][
+            "total_labelled_solution_count"
         ],
         "generated_count": report["generated_positive_domain"]["case_count"],
         "mismatch_count": report["mismatch_count"],

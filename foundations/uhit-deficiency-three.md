@@ -7,8 +7,10 @@ unsatisfiable hitting clause-sets. It does **not** claim the theorem `NV(3)=7`,
 singular-Davis--Putnam confluence, or the construction below as new.
 
 The repository contribution is a deterministic certificate API, exact arithmetic
-checks, direct clause-deletion witnesses, regression tests, and an independent
-finite exact-cover audit.
+checks, direct clause-deletion witnesses, regression tests, an independent
+finite exact-cover audit, and a complete independently checked census of the
+nonsingular kernels permitted by the seven-variable theorem, including their
+signed automorphism orders and exact fully labelled orbit sizes.
 
 ## Clause model
 
@@ -170,6 +172,88 @@ whereas deficiency three requires more than one clause.
 The recorded finite counts are evidence and regression targets, not a proof of
 the arbitrary-size bound.
 
+## Complete nonsingular kernel census
+
+The literature bound reduces the nonsingular deficiency-three case to at most
+seven variables. The experiment closes the remaining finite computational gap
+by enumerating all such kernels for `3 <= n <= 7`. Smaller values are excluded
+elementarily: nonsingularity rules out unit clauses, so all clauses have width
+at least two; for `n=1` no such clause exists, and for `n=2` five width-two
+clauses would have dyadic weight `5/4`, not one.
+
+For each `n`, the independent Python checker derives every sorted width profile
+satisfying:
+
+```text
+m = n + 3
+sum_i 2^(-w_i) = 1
+sum_i w_i >= 4n
+2 <= w_i <= n.
+```
+
+The last inequality on total width follows because each of the `2n` signed
+literals occurs at least twice. A C++20 exact-cover enumerator then fixes one
+minimum-width clause to positive variables `1..w`, enumerates every compatible
+partition of the Boolean cube, and quotients the results under all signed
+variable permutations. A separate Python implementation reconstructs the
+profiles, validates every representative semantically, repeats the signed
+canonicalisation, compares the `n=3,4` representatives with the independent
+complete labelled search, and identifies the unique `n=7` class with `K2`.
+
+The resulting finite catalogue is:
+
+| Variables | Signed-isomorphism classes | Fully labelled nonsingular kernels |
+|---:|---:|---:|
+| 3 | 3 | 42 |
+| 4 | 10 | 1,592 |
+| 5 | 9 | 3,790 |
+| 6 | 4 | 11,200 |
+| 7 | 1 | 8,960 |
+| **Total** | **27** | **25,584** |
+
+The labelled totals are recovered independently from the orbit representatives.
+For each representative `F` on `n` variables, the verifier enumerates every
+element of the signed-variable group of order `2^n n!`, computes
+`|Aut(F)|`, and adds
+
+```text
+2^n n! / |Aut(F)|
+```
+
+to the catalogue. For `n=3,4`, these sums reproduce the direct complete
+labelled-search totals `42` and `1,592`, providing an independent check of both
+the automorphism calculation and the orbit representatives.
+
+The observed automorphism orders, written as `order: number of classes`, are:
+
+```text
+n=3  {2:1, 4:1, 8:1}
+n=4  {1:1, 2:5, 4:2, 12:1, 16:1}
+n=5  {4:2, 6:1, 12:1, 16:3, 24:1, 128:1}
+n=6  {12:2, 18:1, 48:1}
+n=7  {72:1}
+```
+
+The isomorphism-class sequence `3,10,9,4,1` reproduces Table 2 of Peitl and
+Szeider's independently implemented Nauty-based RUH catalogue. In the extremal
+`n=7, c=10` domain, the only nonempty width profile is
+
+```text
+[3,3,3,3,3,3,4,4,4,4].
+```
+
+Its 192 anchor-normalized solutions form one class, the published `K2`. The
+representative has automorphism group order `72`, and therefore exactly
+
+```text
+2^7 * 7! / 72 = 8,960
+```
+
+fully labelled members. This agreement is strong finite cross-validation; it is
+not a claim of a new classification theorem or a replacement for the cited
+proof of `NV(3)=7`. The labelled totals and automorphism distributions are
+versioned finite computational outputs of this repository.
+
 ## Complexity and scope
 
 For a supplied formula, pairwise hitting verification, exact-weight evaluation,
@@ -191,3 +275,7 @@ anything about P versus NP.
 2. O. Kullmann and X. Zhao, “Unsatisfiable hitting clause-sets with three more
    clauses than variables,” 2016, `arXiv:1604.01288`, especially Lemma 4 and
    Corollary 56.
+3. T. Peitl and S. Szeider, “Are hitting formulas hard for resolution?”,
+   *Discrete Applied Mathematics* 337, 2023, 173--184.
+   DOI `10.1016/j.dam.2023.05.003`, especially Table 2 and the discussion of the
+   unique extremal deficiency-three `K2` class.
