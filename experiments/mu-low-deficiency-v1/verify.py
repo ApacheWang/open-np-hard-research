@@ -2,9 +2,10 @@
 """Independent verification for the deficiency-one/two MU certificate track.
 
 All helper modules in this directory use only the Python standard library and
-never import project code. The exhaustive part covers every canonical,
-non-tautological clause-set of actual deficiency one or two over variables
-{1,2,3}. The generated part independently reverses strict singular DP steps.
+never import project code. The exhaustive part includes the empty clause and
+every canonical, non-tautological clause of width one through three over
+variables {1,2,3}. The generated part independently reverses strict singular DP
+steps.
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ from verify_common import (
 )
 from verify_generation import build_generated_cases, canonical_clauses, sha256_file
 from verify_normal_forms import independent_classifier
+
 
 def run(max_variable: int, generated_count: int, seed: int) -> dict[str, object]:
     clauses = canonical_clauses(max_variable)
@@ -120,7 +122,8 @@ def run(max_variable: int, generated_count: int, seed: int) -> dict[str, object]
             "maximum_clause_width": 3,
             "maximum_clause_count": maximum_clause_count,
             "actual_deficiencies": [1, 2],
-            "nonempty_input_clauses": True,
+            "nonempty_input_clauses": False,
+            "empty_clause_included": True,
             "distinct_variables_per_clause": True,
             "tautologies": False,
             "duplicate_clauses": False,
