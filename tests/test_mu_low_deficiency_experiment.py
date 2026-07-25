@@ -27,27 +27,29 @@ def test_independent_low_deficiency_experiment(tmp_path: Path) -> None:
     )
     assert completed.returncode == 0, completed.stderr
     report = json.loads(output.read_text(encoding="utf-8"))
-    assert report["formula_count"] == 80_733
-    assert report["minimally_unsat_count"] == 538
-    assert report["accepted_count"] == 538
+    assert report["exhaustive_domain"]["nonempty_input_clauses"] is False
+    assert report["exhaustive_domain"]["empty_clause_included"] is True
+    assert report["formula_count"] == 98_161
+    assert report["minimally_unsat_count"] == 539
+    assert report["accepted_count"] == 539
     assert report["per_deficiency"] == {
         "1": {
-            "formula_count": 14_911,
-            "mu_count": 269,
-            "accepted_count": 269,
+            "formula_count": 17_428,
+            "mu_count": 270,
+            "accepted_count": 270,
         },
         "2": {
-            "formula_count": 65_822,
+            "formula_count": 80_733,
             "mu_count": 269,
             "accepted_count": 269,
         },
     }
     assert report["mismatch_count"] == 0
     assert report["input_sha256"] == (
-        "d0b96486b8267cd369a1fd481897fc0db7b219304b65aff9616c904739f57e2b"
+        "6302b6b5671e289aeb7b03274b92dda5c88bd67ff385f0374b7ad5e6de65392f"
     )
     assert report["outcome_sha256"] == (
-        "dec1812dc8fa0a197286974be739f17d6455bd212a6529d055b21ea21d8942f3"
+        "b62a0ab199ae7fb32a0d2e13985b50270ec63b44c090c4b19f4285591c9eabe8"
     )
     generated = report["generated_positive_domain"]
     assert generated["case_count"] == 2000
