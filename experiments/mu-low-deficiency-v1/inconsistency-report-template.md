@@ -48,8 +48,8 @@ side clauses, resolvents, and terminal normal-form certificate.
 
 | Item | Expected | Actual |
 |---|---|---|
-| Input SHA-256 | `d0b96486b8267cd369a1fd481897fc0db7b219304b65aff9616c904739f57e2b` | |
-| Outcome SHA-256 | `dec1812dc8fa0a197286974be739f17d6455bd212a6529d055b21ea21d8942f3` | |
+| Input SHA-256 | `6302b6b5671e289aeb7b03274b92dda5c88bd67ff385f0374b7ad5e6de65392f` | |
+| Outcome SHA-256 | `b62a0ab199ae7fb32a0d2e13985b50270ec63b44c090c4b19f4285591c9eabe8` | |
 | Generated corpus SHA-256 | `9e75d885d24366803684440c4643cb1e88b0a3531ee2bf47f9e7d8c406f39b83` | |
 
 ## Classification
