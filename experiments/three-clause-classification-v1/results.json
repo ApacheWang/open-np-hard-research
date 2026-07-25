@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "experiment_id": "three-clause-classification-v1",
+  "claim_issue": 3,
+  "claim_status": "proof-draft",
+  "generated_at_utc": "2026-07-25T00:12:33.743525+00:00",
+  "command_argv": [
+    "/opt/pyvenv/bin/python3",
+    "experiments/three-clause-classification-v1/verify.py",
+    "--max-variables",
+    "5",
+    "--output",
+    "experiments/three-clause-classification-v1/results.json"
+  ],
+  "environment": {
+    "python": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+    "python_implementation": "CPython",
+    "python_executable": "/opt/pyvenv/bin/python3",
+    "python_executable_sha256": "4703a3d15898c0b5d81c3f939e93bdd8ca6116342093fb160ab1e01860dd7d8b",
+    "platform": "Linux-6.12.13-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "",
+    "environment": {
+      "PYTHONHASHSEED": null,
+      "PYTHONUTF8": null,
+      "LC_ALL": null,
+      "LANG": null,
+      "TZ": null
+    },
+    "runtime_dependencies": []
+  },
+  "domain": {
+    "declared_variable_counts": [
+      0,
+      5
+    ],
+    "maximum_clause_width": 3,
+    "maximum_formula_clause_count": 3,
+    "nonempty_clauses": true,
+    "distinct_variables_per_clause": true,
+    "tautologies": false,
+    "duplicate_clauses": false,
+    "seed": null
+  },
+  "formula_count": 413071,
+  "sat_count": 411924,
+  "unsat_count": 1147,
+  "classification_counts": {
+    "complementary-unit-pair": 987,
+    "two-units-and-binary": 80,
+    "one-unit-and-two-binaries": 80
+  },
+  "mismatch_count": 0,
+  "input_sha256": "054ccb97cc7766acf53839fe69eaf8fd11a13e4e106744c16f1b86a86cfb3dd7",
+  "outcome_sha256": "6885a9fcc8a017b698d23d6a636aeee1897cae8f8f68726c65f3594ba78da12e",
+  "per_variable_count": [
+    {
+      "variable_count": 0,
+      "clause_count": 0,
+      "formula_count": 1,
+      "sat_count": 1,
+      "unsat_count": 0,
+      "complementary-unit-pair": 0,
+      "two-units-and-binary": 0,
+      "one-unit-and-two-binaries": 0,
+      "predicted": {
+        "clause_count": 0,
+        "formula_count": 1,
+        "sat_count": 1,
+        "unsat_count": 0,
+        "complementary-unit-pair": 0,
+        "two-units-and-binary": 0,
+        "one-unit-and-two-binaries": 0
+      }
+    },
+    {
+      "variable_count": 1,
+      "clause_count": 2,
+      "formula_count": 4,
+      "sat_count": 3,
+      "unsat_count": 1,
+      "complementary-unit-pair": 1,
+      "two-units-and-binary": 0,
+      "one-unit-and-two-binaries": 0,
+      "predicted": {
+        "clause_count": 2,
+        "formula_count": 4,
+        "sat_count": 3,
+        "unsat_count": 1,
+        "complementary-unit-pair": 1,
+        "two-units-and-binary": 0,
+        "one-unit-and-two-binaries": 0
+      }
+    },
+    {
+      "variable_count": 2,
+      "clause_count": 8,
+      "formula_count": 93,
+      "sat_count": 71,
+      "unsat_count": 22,
+      "complementary-unit-pair": 14,
+      "two-units-and-binary": 4,
+      "one-unit-and-two-binaries": 4,
+      "predicted": {
+        "clause_count": 8,
+        "formula_count": 93,
+        "sat_count": 71,
+        "unsat_count": 22,
+        "complementary-unit-pair": 14,
+        "two-units-and-binary": 4,
+        "one-unit-and-two-binaries": 4
+      }
+    },
+    {
+      "variable_count": 3,
+      "clause_count": 26,
+      "formula_count": 2952,
+      "sat_count": 2853,
+      "unsat_count": 99,
+      "complementary-unit-pair": 75,
+      "two-units-and-binary": 12,
+      "one-unit-and-two-binaries": 12,
+      "predicted": {
+        "clause_count": 26,
+        "formula_count": 2952,
+        "sat_count": 2853,
+        "unsat_count": 99,
+        "complementary-unit-pair": 75,
+        "two-units-and-binary": 12,
+        "one-unit-and-two-binaries": 12
+      }
+    },
+    {
+      "variable_count": 4,
+      "clause_count": 64,
+      "formula_count": 43745,
+      "sat_count": 43445,
+      "unsat_count": 300,
+      "complementary-unit-pair": 252,
+      "two-units-and-binary": 24,
+      "one-unit-and-two-binaries": 24,
+      "predicted": {
+        "clause_count": 64,
+        "formula_count": 43745,
+        "sat_count": 43445,
+        "unsat_count": 300,
+        "complementary-unit-pair": 252,
+        "two-units-and-binary": 24,
+        "one-unit-and-two-binaries": 24
+      }
+    },
+    {
+      "variable_count": 5,
+      "clause_count": 130,
+      "formula_count": 366276,
+      "sat_count": 365551,
+      "unsat_count": 725,
+      "complementary-unit-pair": 645,
+      "two-units-and-binary": 40,
+      "one-unit-and-two-binaries": 40,
+      "predicted": {
+        "clause_count": 130,
+        "formula_count": 366276,
+        "sat_count": 365551,
+        "unsat_count": 725,
+        "complementary-unit-pair": 645,
+        "two-units-and-binary": 40,
+        "one-unit-and-two-binaries": 40
+      }
+    }
+  ],
+  "mismatches": [],
+  "scope_statement": "This is a finite computational check of a separately stated proof draft. It does not prove unrestricted 3-SAT tractability or imply P equals NP."
+}

@@ -20,3 +20,10 @@ document open limitations.
 Use structured hypotheses, explicit falsification conditions, counterexample
 searches, reviewable proof dependencies, and preserved negative results so
 that objections and revisions remain public.
+
+The first bounded structural proof track is
+[the classification of unsatisfiable CNFs with at most three clauses](proofs/three-clause-unsat-classification.md),
+tracked in [issue #3](https://github.com/ApacheWang/open-np-hard-research/issues/3)
+and paired with an independent exhaustive falsification attempt over 413,071
+canonical formulas. Its fixed-clause scope must not be generalized to
+unrestricted 3-SAT.

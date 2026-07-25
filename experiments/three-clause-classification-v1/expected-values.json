@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "experiment_id": "three-clause-classification-v1",
+  "claim_issue": 3,
+  "max_variables": 5,
+  "formula_count": 413071,
+  "sat_count": 411924,
+  "unsat_count": 1147,
+  "classification_counts": {
+    "complementary-unit-pair": 987,
+    "two-units-and-binary": 80,
+    "one-unit-and-two-binaries": 80
+  },
+  "mismatch_count": 0,
+  "input_sha256": "054ccb97cc7766acf53839fe69eaf8fd11a13e4e106744c16f1b86a86cfb3dd7",
+  "outcome_sha256": "6885a9fcc8a017b698d23d6a636aeee1897cae8f8f68726c65f3594ba78da12e",
+  "recorded_results_sha256": "e64e68df93169f8b6abd696b7d5467a8d428f27b9851a97b5bd406f6cf8a4dd7"
+}
