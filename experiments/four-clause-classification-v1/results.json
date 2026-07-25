@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "experiment_id": "four-clause-classification-v1",
+  "claim_issue": 5,
+  "claim_status": "proof-draft",
+  "generated_at_utc": "2026-07-25T00:58:11.652652+00:00",
+  "command_argv": [
+    "/opt/pyvenv/bin/python3",
+    "experiments/four-clause-classification-v1/verify.py",
+    "--max-variables",
+    "4",
+    "--output",
+    "experiments/four-clause-classification-v1/results.json"
+  ],
+  "environment": {
+    "python": "3.13.5 (main, May  5 2026, 21:05:52) [GCC 14.2.0]",
+    "python_implementation": "CPython",
+    "python_executable": "/opt/pyvenv/bin/python3",
+    "python_executable_sha256": "4703a3d15898c0b5d81c3f939e93bdd8ca6116342093fb160ab1e01860dd7d8b",
+    "platform": "Linux-6.12.13-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "",
+    "environment": {
+      "PYTHONHASHSEED": null,
+      "PYTHONUTF8": null,
+      "LC_ALL": null,
+      "LANG": null,
+      "TZ": null
+    },
+    "runtime_dependencies": []
+  },
+  "domain": {
+    "declared_variable_counts": [
+      0,
+      4
+    ],
+    "maximum_clause_width": 3,
+    "maximum_formula_clause_count": 4,
+    "nonempty_clauses": true,
+    "distinct_variables_per_clause": true,
+    "tautologies": false,
+    "duplicate_clauses": false,
+    "seed": null
+  },
+  "formula_count": 697191,
+  "sat_count": 683817,
+  "unsat_count": 13374,
+  "classification_counts": {
+    "complementary-unit-pair": 8754,
+    "two-units-and-binary": 1720,
+    "one-unit-and-two-binaries": 1680,
+    "unit-lift": 1180,
+    "binary-square": 10,
+    "binary-cycle": 30
+  },
+  "minimal_four_clause_certificate": {
+    "declared_variable_count": 3,
+    "labelled_core_count": 245,
+    "signed_permutation_orbit_count": 11,
+    "representatives_sha256": "7d1c531d91085bd65c080297882aafcaab935c2841fd5e652e63be5f87afbcbd",
+    "representatives": [
+      [
+        [
+          1
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          2
+        ],
+        [
+          -2,
+          3
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          -2,
+          3
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          -1,
+          -2
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          -1,
+          -2,
+          -3
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          -1,
+          -2,
+          -3
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          2,
+          -3
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          -1,
+          -2,
+          -3
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          -3
+        ],
+        [
+          2
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -1,
+          -2,
+          -3
+        ],
+        [
+          -1,
+          3
+        ]
+      ],
+      [
+        [
+          1
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -1,
+          -2,
+          3
+        ],
+        [
+          -1,
+          -2,
+          -3
+        ]
+      ],
+      [
+        [
+          1,
+          -3
+        ],
+        [
+          -1,
+          -3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          -2,
+          3
+        ]
+      ],
+      [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          -1,
+          -2
+        ]
+      ]
+    ]
+  },
+  "mismatch_count": 0,
+  "input_sha256": "59c70c2c964c8f6b1ae346c565301ff337b8b7d4a14a3d118874082a3ec6f37a",
+  "outcome_sha256": "bcaacc8545652f62ef9c5cb3a09ccf5031bb866b00fa659cb850f00cf95743b9",
+  "per_variable_count": [
+    {
+      "variable_count": 0,
+      "clause_count": 0,
+      "formula_count": 1,
+      "predicted_formula_count": 1,
+      "sat_count": 1,
+      "unsat_count": 0,
+      "classification_counts": {
+        "complementary-unit-pair": 0,
+        "two-units-and-binary": 0,
+        "one-unit-and-two-binaries": 0,
+        "unit-lift": 0,
+        "binary-square": 0,
+        "binary-cycle": 0
+      },
+      "minimal_four_clause_core_count": 0,
+      "predicted_minimal_four_clause_core_count": 0
+    },
+    {
+      "variable_count": 1,
+      "clause_count": 2,
+      "formula_count": 4,
+      "predicted_formula_count": 4,
+      "sat_count": 3,
+      "unsat_count": 1,
+      "classification_counts": {
+        "complementary-unit-pair": 1,
+        "two-units-and-binary": 0,
+        "one-unit-and-two-binaries": 0,
+        "unit-lift": 0,
+        "binary-square": 0,
+        "binary-cycle": 0
+      },
+      "minimal_four_clause_core_count": 0,
+      "predicted_minimal_four_clause_core_count": 0
+    },
+    {
+      "variable_count": 2,
+      "clause_count": 8,
+      "formula_count": 163,
+      "predicted_formula_count": 163,
+      "sat_count": 91,
+      "unsat_count": 72,
+      "classification_counts": {
+        "complementary-unit-pair": 43,
+        "two-units-and-binary": 16,
+        "one-unit-and-two-binaries": 12,
+        "unit-lift": 0,
+        "binary-square": 1,
+        "binary-cycle": 0
+      },
+      "minimal_four_clause_core_count": 1,
+      "predicted_minimal_four_clause_core_count": 1
+    },
+    {
+      "variable_count": 3,
+      "clause_count": 26,
+      "formula_count": 17902,
+      "predicted_formula_count": 17902,
+      "sat_count": 16241,
+      "unsat_count": 1661,
+      "classification_counts": {
+        "complementary-unit-pair": 900,
+        "two-units-and-binary": 264,
+        "one-unit-and-two-binaries": 252,
+        "unit-lift": 236,
+        "binary-square": 3,
+        "binary-cycle": 6
+      },
+      "minimal_four_clause_core_count": 245,
+      "predicted_minimal_four_clause_core_count": 245
+    },
+    {
+      "variable_count": 4,
+      "clause_count": 64,
+      "formula_count": 679121,
+      "predicted_formula_count": 679121,
+      "sat_count": 667481,
+      "unsat_count": 11640,
+      "classification_counts": {
+        "complementary-unit-pair": 7810,
+        "two-units-and-binary": 1440,
+        "one-unit-and-two-binaries": 1416,
+        "unit-lift": 944,
+        "binary-square": 6,
+        "binary-cycle": 24
+      },
+      "minimal_four_clause_core_count": 974,
+      "predicted_minimal_four_clause_core_count": 974
+    }
+  ],
+  "mismatches": [],
+  "scope_statement": "This is a finite computational check of a separately stated fixed-clause-count proof draft. It does not prove unrestricted 3-SAT tractability or imply P equals NP."
+}

@@ -27,3 +27,11 @@ tracked in [issue #3](https://github.com/ApacheWang/open-np-hard-research/issues
 and paired with an independent exhaustive falsification attempt over 413,071
 canonical formulas. Its fixed-clause scope must not be generalized to
 unrestricted 3-SAT.
+
+The next stacked track extends that classification to
+[at most four clauses](proofs/four-clause-unsat-classification.md), tracked in
+[issue #5](https://github.com/ApacheWang/open-np-hard-research/issues/5). Its
+independent verifier checks 697,191 canonical formulas and a signed-permutation
+certificate for all minimal four-clause cores on three variables. This remains
+a fixed-clause-count result, not progress toward an unrestricted polynomial-time
+3-SAT algorithm without additional general theorems.
