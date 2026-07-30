@@ -20,3 +20,7 @@ experiment.
 - [DPLL Agreement v1](dpll-agreement-v1/README.md) records case-by-case
   finite-domain agreement between the deterministic DPLL and brute-force
   reference solvers.
+- [Erdős #475 at `p = 29`](erdos-475-p29/README.md) records an exhaustive
+  fixed-prime strong-sequencing verification over 9,587,579 scaling orbits.
+- [Erdős #475 at `p = 31`](erdos-475-p31/README.md) records an exhaustive
+  fixed-prime strong-sequencing verification over 35,792,567 scaling orbits.
